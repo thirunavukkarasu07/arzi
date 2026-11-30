@@ -1,0 +1,15 @@
+{
+  "name": "arzi",
+  "version": "1.0.0",
+  "description": "Arzi: file any complaint just by speaking. A voice-first grievance assistant for India.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/flow.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

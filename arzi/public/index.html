@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14322B">
+  <title>Arzi · File any complaint just by speaking</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314322B%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">அ</span>
+      <div>
+        <h1>Arzi</h1>
+        <p class="tag" data-i18n="tagline">File any complaint just by speaking</p>
+      </div>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button class="chip on" data-lang="ta">தமிழ்</button>
+      <button class="chip" data-lang="en">English</button>
+      <button class="chip" data-lang="hi">हिंदी</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-view="talk" role="tab" data-i18n="tabTalk">Talk</button>
+    <button class="tab" data-view="cases" role="tab" data-i18n="tabCases">My complaints</button>
+  </nav>
+
+  <div id="modeBanner" class="mode" hidden></div>
+
+  <main id="talk" class="view">
+    <ol id="chat" class="chat" aria-live="polite"></ol>
+
+    <section id="reviewCard" class="review" hidden>
+      <div class="review-head">
+        <span class="badge" id="reviewType"></span>
+        <span class="route" id="reviewRoute"></span>
+      </div>
+      <div id="reviewBody"></div>
+      <div class="review-actions">
+        <button class="big yes" id="btnYes"><span aria-hidden="true">✓</span> <span data-i18n="yes">Yes, correct</span></button>
+        <button class="big change" id="btnChange"><span aria-hidden="true">✎</span> <span data-i18n="change">Change something</span></button>
+      </div>
+    </section>
+
+    <section id="doneCard" class="done" hidden>
+      <div class="done-icon" aria-hidden="true">✓</div>
+      <p id="doneText"></p>
+      <div class="done-actions">
+        <a class="big yes" id="btnOpen" target="_blank" rel="noopener"><span data-i18n="openComplaint">Open complaint (PDF)</span></a>
+        <button class="big ghost" id="btnNew" data-i18n="newComplaint">New complaint</button>
+      </div>
+    </section>
+
+    <div class="dock">
+      <p id="live" class="live" aria-live="polite"></p>
+      <button id="mic" class="mic" aria-label="Tap to speak">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+      </button>
+      <p id="micHint" class="hint" data-i18n="tapToSpeak">Tap to speak</p>
+      <div class="dock-row">
+        <button id="replay" class="link" data-i18n="replay">🔊 Hear again</button>
+        <button id="typeToggle" class="link" data-i18n="typeInstead">⌨ Type instead</button>
+      </div>
+      <form id="typeForm" class="typeform" hidden>
+        <input id="typeInput" autocomplete="off" placeholder="Type here…">
+        <button type="submit" data-i18n="send">Send</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="cases" class="view" hidden>
+    <div id="caseList" class="cases"></div>
+    <section id="escalation" class="escalation" hidden></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

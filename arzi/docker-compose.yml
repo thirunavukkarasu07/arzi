@@ -1,0 +1,16 @@
+services:
+  arzi:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Optional. Leave empty to run in demo mode (built-in rules, no AI key).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ARZI_MODEL: ${ARZI_MODEL:-claude-sonnet-5-5}
+    volumes:
+      - arzi-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  arzi-data:

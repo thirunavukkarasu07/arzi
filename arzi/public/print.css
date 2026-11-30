@@ -1,0 +1,10 @@
+body { font-family: Georgia, "Noto Serif", "Noto Sans Tamil", "Noto Sans Devanagari", serif; max-width: 760px; margin: 24px auto; padding: 0 20px; color: #111; line-height: 1.55; }
+.toolbar { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; font-family: system-ui, sans-serif; }
+.toolbar button { font: inherit; padding: 10px 16px; border-radius: 10px; border: 2px solid #14322B; background: #14322B; color: #fff; cursor: pointer; }
+.toolbar a { color: #14322B; }
+.plain { background: #FFF4E2; border-left: 5px solid #E8892B; padding: 10px 16px; margin-bottom: 22px; font-family: system-ui, "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif; }
+.plain h2 { font-size: 1rem; margin: 0 0 4px; }
+h3 { font-size: 1rem; margin: 18px 0 4px; border-bottom: 1px solid #ddd; padding-bottom: 2px; }
+.consent { margin-top: 24px; font-size: 0.85rem; color: #1F7A55; }
+.note { font-size: 0.78rem; color: #666; margin-top: 18px; }
+@media print { .toolbar { display: none; } body { margin: 0; } }
