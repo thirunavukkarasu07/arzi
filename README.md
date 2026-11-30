@@ -51,7 +51,7 @@ No microphone? Use **⌨ Type instead**. The same conversation works by text.
 | Track | — | "My complaints" shows a 30-day countdown, then a voice reminder with the escalation letter ready |
 
 ### When things go wrong
-- **Noise / low confidence** (below 0.6): "I couldn't hear clearly. Please move closer and say it again." After two failures it offers typing, or asks a helper to speak.
+- **Noise / low confidence** (below 0.3; yes/no answers and numbers are always accepted): "I couldn't hear clearly. Please move closer and say it again." After two failures it offers typing, or asks a helper to speak.
 - **Silence:** "Take your time. Tap the mic when you're ready."
 - **Mixed languages:** Tamil-English and Hindi-English mixes are understood. Tamil and Devanagari digits and spoken number words ("four five one") are converted.
 - **Corrections at any point:** "wait, change the date" reopens just that field.

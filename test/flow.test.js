@@ -68,7 +68,7 @@ async function talk(lang, lines) {
   r = await talk('hi', [
     'मुझे बहुत परेशानी है',
     'पेंशन',
-    { text: 'kuch', confidence: 0.3 },
+    { text: 'kuch', confidence: 0.2 },
     { event: 'silence' },
     'रेलवे',
     '1 2 3 4 5 6', 'हाँ',
@@ -85,7 +85,19 @@ async function talk(lang, lines) {
   assert.strictEqual(r.s.case.date, 'जुलाई से');
   assert.ok(r.s.case.complaint.to.startsWith('CPGRAMS'));
 
-  // 4. Unsupported problem
+  // 4. Story with a bare amount and no "rupees"; a low-confidence "yes" is still accepted
+  r = await talk('en', [
+    "my mother's Hospital claim was rejected by Star Health the claim was 85000",
+    '4 5 1 2 7 8 9', { text: 'yes', confidence: 0.12 },
+    'three days ago', 'pay the claim', 'yes',
+  ]);
+  console.log('\nBare amount (en):\n' + r.log.join('\n'));
+  assert.strictEqual(r.out.done, true);
+  assert.strictEqual(r.s.case.amount, 85000);
+  assert.strictEqual(r.s.case.ref, '4512789');
+  assert.strictEqual(X.extractFromStory('Star Health rejected my claim, policy number 4512789').org, 'Star Health');
+
+  // 5. Unsupported problem
   r = await talk('en', ['My neighbour is playing loud music', 'no idea']);
   assert.strictEqual(r.out.stage, 'unsupported');
 
